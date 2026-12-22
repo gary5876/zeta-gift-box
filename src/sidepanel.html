@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <title>선물 도감</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <header>
+    <h1>선물 도감</h1>
+    <p class="sub" id="summary"></p>
+  </header>
+
+  <main>
+    <section>
+      <h2>지금 상자</h2>
+      <p class="now"><span id="now-time">0:00</span> 모음 <span id="now-top" class="tag"></span></p>
+    </section>
+
+    <section>
+      <h2>등장인물별 받은 선물</h2>
+      <p id="empty" class="empty">아직 건넨 상자가 없어요. 제타 대화방 오른쪽 아래 🎁를 눌러 보세요.</p>
+      <div id="chars"></div>
+    </section>
+
+    <section>
+      <h2>모은 시간별 확률</h2>
+      <table id="odds-table">
+        <thead><tr><th>모은 시간</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="fine">5분부터 건넬 수 있고, 60분 이후는 확률이 더 오르지 않아요. 건네는 순간의 확률로 등급이 정해져요.</p>
+    </section>
+
+    <section>
+      <h2>시연 설정</h2>
+      <label class="row">
+        시간 배속
+        <select id="speed">
+          <option value="1">1배 (실제 시간)</option>
+          <option value="10">10배</option>
+          <option value="60">60배 (1초가 1분)</option>
+        </select>
+      </label>
+      <button id="reset" type="button" class="ghost">기록 모두 지우기</button>
+    </section>
+  </main>
+
+  <template id="char-tpl">
+    <details class="char" open>
+      <summary><span class="cname"></span><span class="ccount"></span></summary>
+      <ul class="gifts"></ul>
+    </details>
+  </template>
+
+  <script src="gacha.js"></script>
+  <script src="store.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

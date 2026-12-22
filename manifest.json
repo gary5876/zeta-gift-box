@@ -1,0 +1,55 @@
+{
+  "manifest_version": 3,
+  "name": "zeta 랜덤 선물상자",
+  "version": "0.1.0",
+  "description": "제타에서 대화한 시간만큼 랜덤 선물상자가 충전됩니다. 상자를 등장인물에게 건네고, 무엇이 나왔는지와 캐릭터의 반응을 확인하세요.",
+  "permissions": [
+    "storage",
+    "sidePanel"
+  ],
+  "host_permissions": [
+    "https://zeta-ai.io/*",
+    "https://frame.pingpong.ai/*"
+  ],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "side_panel": {
+    "default_path": "src/sidepanel.html"
+  },
+  "action": {
+    "default_title": "선물 도감 열기"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://zeta-ai.io/*"
+      ],
+      "js": [
+        "src/gacha.js",
+        "src/store.js",
+        "src/zeta-dom.js",
+        "src/content.js"
+      ],
+      "css": [
+        "src/content.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://frame.pingpong.ai/*"
+      ],
+      "js": [
+        "src/frame.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/16.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  }
+}

@@ -1,0 +1,140 @@
+.zgb-root {
+  --grade: #6b6b78;
+  position: fixed;
+  right: 24px;
+  bottom: 140px;
+  z-index: 2147483000;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  font: 13px/1.45 -apple-system, "Pretendard", "Apple SD Gothic Neo", sans-serif;
+  color: #ececf1;
+}
+.zgb-root[hidden] { display: none; }
+
+/* 둥근 버튼 */
+.zgb-fab {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  border: none;
+  border-radius: 50%;
+  background: #1c1c23;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  padding: 0;
+}
+.zgb-ring { position: absolute; inset: 0; transform: rotate(-90deg); }
+.zgb-ring circle { fill: none; stroke-width: 4; }
+.zgb-ring .bg { stroke: #2e2e38; }
+.zgb-ring .fg { stroke: var(--grade); stroke-linecap: round; transition: stroke-dashoffset 0.9s linear, stroke 0.6s; }
+.zgb-box { position: relative; font-size: 24px; line-height: 56px; filter: grayscale(0.7); transition: filter 0.4s; }
+.zgb-ready .zgb-box { filter: none; animation: zgb-bob 2.4s ease-in-out infinite; }
+.zgb-ready .zgb-fab { box-shadow: 0 0 0 0 var(--grade), 0 6px 20px rgba(0, 0, 0, 0.45); animation: zgb-pulse 2.4s infinite; }
+.zgb-legend .zgb-fab { animation-duration: 1.2s; }
+.zgb-badge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--grade);
+  color: #111;
+  font-weight: 800;
+  font-size: 12px;
+  line-height: 18px;
+}
+@keyframes zgb-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes zgb-pulse {
+  0% { box-shadow: 0 0 0 0 var(--grade), 0 6px 20px rgba(0,0,0,.45); }
+  70% { box-shadow: 0 0 0 12px transparent, 0 6px 20px rgba(0,0,0,.45); }
+  100% { box-shadow: 0 0 0 0 transparent, 0 6px 20px rgba(0,0,0,.45); }
+}
+
+/* 펼친 카드 */
+.zgb-card {
+  width: 260px;
+  background: #1c1c23;
+  border: 1px solid #2e2e38;
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+.zgb-card[hidden] { display: none; }
+.zgb-card-head { display: flex; justify-content: space-between; align-items: baseline; }
+.zgb-title { font-size: 15px; }
+.zgb-time { color: var(--grade); font-variant-numeric: tabular-nums; font-weight: 600; }
+.zgb-hint { margin: 6px 0 10px; color: #a0a0ae; font-size: 12px; }
+.zgb-pause { margin: -4px 0 10px; color: #ffcf6b; font-size: 12px; }
+.zgb-pause[hidden] { display: none; }
+.zgb-levelup .zgb-fab { animation: zgb-levelup 0.9s ease-out; }
+@keyframes zgb-levelup {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.25); box-shadow: 0 0 0 10px color-mix(in srgb, var(--grade) 50%, transparent); }
+  100% { transform: scale(1); }
+}
+
+.zgb-odds { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 6px; }
+.zgb-odds li { display: grid; grid-template-columns: 34px 1fr 38px; align-items: center; gap: 8px; }
+.zgb-odds .name { color: var(--c); font-weight: 600; font-size: 12px; }
+.zgb-odds .bar { height: 6px; background: #2e2e38; border-radius: 3px; overflow: hidden; }
+.zgb-odds .bar i { display: block; height: 100%; background: var(--c); border-radius: 3px; transition: width 0.9s linear; }
+.zgb-odds .val { text-align: right; font-variant-numeric: tabular-nums; font-size: 12px; }
+.zgb-odds li.zero { opacity: 0.35; }
+
+.zgb-give, .zgb-book {
+  display: block;
+  width: 100%;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font: inherit;
+}
+.zgb-give { background: var(--grade); color: #111; font-weight: 700; padding: 10px; }
+.zgb-give:disabled { background: #2e2e38; color: #6b6b78; cursor: default; }
+.zgb-book { background: none; color: #a0a0ae; padding: 8px 0 0; font-size: 12px; }
+
+/* 상자 여는 연출 */
+.zgb-overlay {
+  --c: #fff;
+  position: fixed;
+  inset: 0;
+  z-index: 2147483001;
+  background: rgba(8, 8, 12, 0.92);
+  display: grid;
+  place-items: center;
+  font: 14px/1.5 -apple-system, "Pretendard", "Apple SD Gothic Neo", sans-serif;
+  color: #fff;
+}
+.zgb-stage { text-align: center; max-width: 340px; padding: 0 20px; }
+.zgb-bigbox { font-size: 96px; display: inline-block; }
+.zgb-bigbox.shake { animation: zgb-shake 0.35s ease-in-out infinite; }
+.zgb-g-epic .zgb-bigbox.shake, .zgb-g-legendary .zgb-bigbox.shake { animation-duration: 0.22s; }
+.zgb-bigbox.burst { animation: zgb-burst 0.6s ease-out forwards; }
+.zgb-overlay.revealed { background: radial-gradient(circle at center, color-mix(in srgb, var(--c) 28%, #0a0a10) 0%, rgba(8, 8, 12, 0.97) 55%); }
+.zgb-g-legendary.revealed .zgb-stage { animation: zgb-glow 1.6s ease-in-out infinite alternate; }
+
+.zgb-reveal { animation: zgb-rise 0.5s ease-out; }
+.zgb-grade { color: var(--c); font-weight: 800; letter-spacing: 0.08em; font-size: 15px; }
+.zgb-item { font-size: 24px; font-weight: 800; margin: 4px 0 6px; }
+.zgb-desc { color: #d4d4de; margin: 0 0 18px; }
+.zgb-actions { display: flex; gap: 8px; justify-content: center; }
+.zgb-actions button { border: none; border-radius: 10px; padding: 10px 18px; font: inherit; font-weight: 700; cursor: pointer; }
+.zgb-insert { background: var(--c); color: #111; }
+.zgb-close { background: #2e2e38; color: #ececf1; }
+.zgb-note { color: #9a9aa8; font-size: 12px; margin-top: 12px; }
+
+@keyframes zgb-shake {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-12deg) scale(1.04); }
+  75% { transform: rotate(12deg) scale(1.04); }
+}
+@keyframes zgb-burst {
+  0% { transform: scale(1); opacity: 1; }
+  60% { transform: scale(1.6); opacity: 0.6; }
+  100% { transform: scale(0.6); opacity: 0; height: 0; }
+}
+@keyframes zgb-rise { from { transform: translateY(16px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes zgb-glow { from { filter: drop-shadow(0 0 6px var(--c)); } to { filter: drop-shadow(0 0 22px var(--c)); } }
